@@ -11,3 +11,8 @@
 
 *V0.2.1*
 - added input validation
+
+*V0.2.2*
+- refactored the code into multiple files
+    - added task_manager.py, config.py and storage.py, each holding the corresponding functions.
+-fixed a bug where the change_priority function did not have input validation

@@ -61,27 +61,41 @@ def create_task(name:str, priority:int):
 
 #a function that adds a created task using the create_task() function to the json file
 def add_task():
-    name = input("Enter task name: ")
-    priority = int(input("Enter task priority (1: High, 2:Medium 3:Low): "))
-
-    task =create_task(name,priority)
-    data = load_tasks()
-    data.append(task)
-    save_tasks(data)
+    name = input("Enter task name: ").strip()
+    while True:
+        try:
+            priority = int(input("Enter task priority (1: High, 2:Medium 3:Low): "))
+            if priority not in priorities:
+                print("Please enter a valid number")
+            else:
+                task =create_task(name,priority)
+                data = load_tasks()
+                data.append(task)
+                save_tasks(data)
+                break
+        except ValueError:
+            print("Please enter a number")
 
 #a function that allows the user to remove a task from the json file
 def remove_task():
     if not file_empty():
         show_tasks()
         data = load_tasks()
-        task_id = int(input("Enter the ID of the task you would like to remove: "))
-
-        new_data = [task for task in data if task['id'] != task_id]
-        if len(new_data) == len(data):
-            print("Please enter a valid ID.")
-        else:
-            save_tasks(new_data)
-            print(f"Task {task_id} removed successfully.")
+        while True:
+            try:
+                task_id = int(input("Enter the ID of the task you would like to remove: "))
+                if find_task(task_id,data) == None:
+                    print("Please enter a valid ID")
+                else:
+                    new_data = [task for task in data if task['id'] != task_id]
+                    if len(new_data) == len(data):
+                        print("Please enter a valid ID.")
+                    else:
+                        save_tasks(new_data)
+                        print(f"Task {task_id} removed successfully.")
+                        break
+            except ValueError:
+                print("Please enter an ID")
     else:
         print("You don't have any tasks.")
 
@@ -93,16 +107,21 @@ def complete_task():
         show_tasks()
         data = load_tasks()
         #prompting the user for the ID of the task they want to mark as completed
-        task_id = int(input("Enter the ID of the task you would like to mark as compelted: "))
-       #finding the task the user gave the ID for and changing it's completed section to True
-        current_task = find_task(task_id,data)
-        if current_task != None:
-            current_task['completed'] = True
-            print(f"Task {task_id} marked as completed.")
-        else:
-            print(f"Please enter a valid ID")
-        #saving the new data into the json file    
-        save_tasks(data)
+        while True:
+            try:
+                task_id = int(input("Enter the ID of the task you would like to mark as compelted: "))
+                #finding the task the user gave the ID for and changing it's completed section to True
+                current_task = find_task(task_id,data)
+                if current_task != None:
+                    current_task['completed'] = True
+                    print(f"Task {task_id} marked as completed.")
+                    break
+                else:
+                    print(f"Please enter a valid ID")
+                #saving the new data into the json file    
+                save_tasks(data)
+            except ValueError:
+                print("Please enter an ID")
         
     #if the user tries to mark a task as completed when the task list is empty
     else:
@@ -110,17 +129,22 @@ def complete_task():
 
 #a function that prints the main menu to the user
 def printmenu():
-    print("===================")
-    print("Enter an option: ")
-    print("1: Show tasks")
-    print("2: Add a task")
-    print("3: Remove a task")
-    print("4: Mark a task as completed")
-    print("5: Update a task")
-    print("6: Quit")
-    print("===================")
-    choice = input()
-    return int(choice)
+    while True:
+        try:
+            print("===================")
+            print("Enter an option: ")
+            print("1: Show tasks")
+            print("2: Add a task")
+            print("3: Remove a task")
+            print("4: Mark a task as completed")
+            print("5: Update a task")
+            print("6: Quit")
+            print("===================")
+            choice = input()
+            return int(choice)
+        except ValueError:
+            print("Please enter a valid option")
+
 
 #a function that allows the user to choose an option from the main menu
 def choosemenu(option: int):
@@ -154,18 +178,30 @@ def find_task(task_id, data):
 def update_task():
     #checking if the task list is empty
     if not file_empty():
-        #printing the tasks to the user
-        show_tasks()
+        #saving the data into a variable
+        data = load_tasks()
         #getting the id of the task and and which field to change from the user
-        task_id = int(input("Enter the ID of the task you want to update: "))
-        choice = int(input("Enter the number for the field you want to change (1:Name 2:Priority): "))
-        match choice:
-            case 1:
-                change_name(task_id)
-            case 2:
-                change_priority(task_id)
-            case _:
-                print(f"Please enter a valid option")
+        while True:
+            #printing the task list to the user
+            show_tasks()
+            #Input validation
+            try:
+                task_id = int(input("Enter the ID of the task you want to update: "))
+                if find_task(task_id,data) == None:
+                    print("Please Enter a valid ID")
+                else:
+                    choice = int(input("Enter the number for the field you want to change (1:Name 2:Priority): "))
+                    match choice:
+                        case 1:
+                            change_name(task_id)
+                            break
+                        case 2:
+                            change_priority(task_id)
+                            break
+                        case _:
+                            print(f"Please enter a valid option")
+            except ValueError:
+                print("Please enter a valid ID")
     else:
         print(f"Task list is empty.")
 

@@ -1,5 +1,34 @@
 **CLI-TaskManager**
 
-*A simple task manager that allows the user to add,remove and view tasks and save them into a json file.*
+## Description
+*A simple command-line task manager built with Python. It allows users to create, view, update, complete, and delete tasks, with persistent storage using JSON.*
 
-- This is a personal side project, I don't expect it to actually be useful for other people as there are many other task managers that have actual GUIs.
+
+## Features
+- Create tasks with unique IDs.
+- View all existing tasks.
+- Delete tasks.
+- Mark tasks as completed.
+- Update task names and priorities.
+- Assign priorities (High, Medium, Low)
+- Persistent storage using JSON.
+- Input validation
+- Tasks stored locally in a JSON file.
+
+
+## Project structure
+- main.py -> Main application entry point and user interface.
+- task_manager.py -> Handles task operations and application logic.
+- storage.py -> Handles reading and writing task data.
+- config.py -> Stores shared configuration, such as task priorities.
+- data.json -> Stores task data locally and is created automatically if it doesn't exist.
+
+## Requirments
+- Python 3.x
+*No external libraries are required.*
+
+## How to Run
+1. Clone this repository.
+2. Navigate to the project directory.
+3. Run the following command:
+    - python main.py

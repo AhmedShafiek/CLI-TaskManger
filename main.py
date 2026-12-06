@@ -1,5 +1,5 @@
 from storage import load_tasks
-from task_manager import load_tasks, add_task,remove_task,complete_task,update_task
+from task_manager import add_task,remove_task,complete_task,update_task
 from config import priorities
 
 #a function that loops through the data in the json file and prints it to the user in the terminal
@@ -53,5 +53,9 @@ def choosemenu(option: int):
             print("Please choose a valid option")
 
 #main program loop
-while True:
-    choosemenu(printmenu())
+def main():
+    while True:
+        choosemenu(printmenu())
+
+if __name__ == "__main__":
+    main()

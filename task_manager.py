@@ -14,7 +14,14 @@ def create_task(name:str, priority:int):
 
 #a function that adds a created task using the create_task() function to the json file
 def add_task():
-    name = input("Enter task name: ").strip()
+    #a loop that checks if the name the user enteres is empty
+    while True:
+        name = input("Enter task name: ").strip()
+        if name == "":
+            print("Please enter a name")
+        else:
+            break
+
     while True:
         try:
             priority = int(input("Enter task priority (1: High, 2:Medium 3:Low): "))
@@ -96,7 +103,14 @@ def change_name(task_id):
     #making a variable to hold the task the user wants
     current_task = find_task(task_id,data)
     if current_task != None:
-        current_task['name'] = input("Enter the new name: ")
+        while True:
+            #a loop that checks if the name the user entered is empty
+            current_name = input("Enter the new name: ").strip()
+            if current_name == "":
+                print("Please enter a name")
+            else:
+                current_task['name'] == current_name
+                break
     else:
         print(f"Please enter a valid ID")
     #saving the new data
@@ -110,12 +124,15 @@ def change_priority(task_id):
     current_task = find_task(task_id,data)
     if current_task != None:
         while True:
-            priority = int(input("Enter the new priority (1:High, 2:Medium, 3:Low): "))
-            if priority not in priorities:
-                print("Please enter a valid number")
-            else:
-                current_task['priority'] = priority
-                break
+            try:
+                priority = int(input("Enter the new priority (1:High, 2:Medium, 3:Low): "))
+                if priority not in priorities:
+                    print("Please enter a valid option")
+                else:
+                    current_task['priority'] = priority
+                    break
+            except ValueError:
+                print("Please enter a valid option")
     else:
         print(f"Please enter a valid ID")
     #saving the new data

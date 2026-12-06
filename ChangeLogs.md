@@ -22,3 +22,6 @@
 - fixed a bug where the change_priority() function could crash the script if the user inserted a string instead of an integer (task_manager.py)
 - added main() entry point
 - updated the readme.md file
+
+*V0.2.4*
+- fixed a bug where change_name() did not actually change (task_manager.py)

@@ -109,7 +109,7 @@ def change_name(task_id):
             if current_name == "":
                 print("Please enter a name")
             else:
-                current_task['name'] == current_name
+                current_task['name'] = current_name
                 break
     else:
         print(f"Please enter a valid ID")
